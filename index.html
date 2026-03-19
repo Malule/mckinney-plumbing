@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>McKinney Plumbing & Drain Clean Services – 24/7 Expert Plumbers</title>
+  <style>
+    /* ── Reset & Variables ───────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:       #1a4f8a;
+      --blue-dark:  #123a6a;
+      --blue-light: #2563b0;
+      --accent:     #f59e0b;
+      --accent-dark:#d97706;
+      --text:       #1e293b;
+      --muted:      #64748b;
+      --light:      #f1f5f9;
+      --white:      #ffffff;
+      --radius:     10px;
+      --shadow:     0 4px 24px rgba(0,0,0,0.10);
+      --transition: 0.25s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin-inline: auto;
+    }
+
+    /* ── Buttons ─────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 30px;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--text);
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(245,158,11,0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid var(--white);
+    }
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--blue);
+      transform: translateY(-2px);
+    }
+
+    /* ── Section Headings ────────────────────────────── */
+    .section-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue-light);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .section-sub {
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 48px;
+    }
+
+    /* ── Top Bar ─────────────────────────────────────── */
+    .top-bar {
+      background: var(--blue-dark);
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      padding: 8px 0;
+    }
+    .top-bar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .top-bar a { color: var(--accent); font-weight: 600; }
+    .top-bar a:hover { text-decoration: underline; }
+
+    /* ── Nav ─────────────────────────────────────────── */
+    nav {
+      background: var(--white);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--blue);
+    }
+    .logo svg { flex-shrink: 0; }
+    .logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+      align-items: center;
+    }
+    .nav-links a {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--blue-light); }
+    .nav-links .nav-cta a {
+      background: var(--blue);
+      color: var(--white);
+      padding: 10px 22px;
+      border-radius: var(--radius);
+      transition: background var(--transition);
+    }
+    .nav-links .nav-cta a:hover { background: var(--blue-light); }
+
+    /* hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 3px;
+      background: var(--blue);
+      border-radius: 3px;
+      transition: transform var(--transition), opacity var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    /* ── Hero ────────────────────────────────────────── */
+    .hero {
+      background:
+        linear-gradient(135deg, rgba(18,58,106,0.92) 0%, rgba(26,79,138,0.85) 100%),
+        url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=80') center/cover no-repeat;
+      color: var(--white);
+      padding: 100px 0 90px;
+      text-align: left;
+    }
+    .hero-content { max-width: 620px; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      color: #bfdbfe;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      font-size: 1.1rem;
+      color: #cbd5e1;
+      margin-bottom: 36px;
+      max-width: 500px;
+    }
+    .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 56px;
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: left; }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.85rem; color: #94a3b8; margin-top: 4px; }
+
+    /* ── Services ────────────────────────────────────── */
+    .services { padding: 88px 0; background: var(--white); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+    }
+    .service-card {
+      background: var(--light);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      border: 2px solid transparent;
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+      cursor: default;
+    }
+    .service-card:hover {
+      border-color: var(--blue-light);
+      box-shadow: var(--shadow);
+      transform: translateY(-4px);
+    }
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--blue);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      color: var(--white);
+      font-size: 1.6rem;
+    }
+    .service-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .service-card p { font-size: 0.93rem; color: var(--muted); }
+    .service-card .emergency-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    /* ── Why Choose Us ───────────────────────────────── */
+    .why {
+      padding: 88px 0;
+      background: var(--light);
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .why-image-block {
+      position: relative;
+    }
+    .why-image-box {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%);
+      border-radius: 16px;
+      aspect-ratio: 4/3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .why-image-box svg {
+      opacity: 0.18;
+      width: 60%;
+    }
+    .why-badge-box {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 18px 24px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .why-badge-box .big { font-size: 2rem; font-weight: 900; color: var(--blue); line-height: 1; }
+    .why-badge-box .small { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+    .why-features { display: flex; flex-direction: column; gap: 24px; }
+    .why-item {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .why-icon {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      background: var(--blue);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 1.3rem;
+    }
+    .why-item h4 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .why-item p { font-size: 0.9rem; color: var(--muted); }
+
+    /* ── Contact ─────────────────────────────────────── */
+    .contact {
+      padding: 88px 0;
+      background: var(--blue-dark);
+      color: var(--white);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .contact .section-label { color: var(--accent); }
+    .contact .section-title { color: var(--white); }
+    .contact .section-sub { color: #94a3b8; }
+
+    .contact-info { display: flex; flex-direction: column; gap: 28px; }
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .contact-icon {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+    .contact-item h4 { font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-bottom: 4px; }
+    .contact-item p { font-weight: 600; font-size: 1rem; }
+    .contact-item a { color: var(--accent); }
+    .contact-item a:hover { text-decoration: underline; }
+
+    .contact-form {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 36px;
+    }
+    .contact-form h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 24px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+    .form-group label { font-size: 0.85rem; font-weight: 600; color: #cbd5e1; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: var(--white);
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color var(--transition);
+      outline: none;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: #64748b; }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--accent); }
+    .form-group select option { background: var(--blue-dark); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit { width: 100%; justify-content: center; font-size: 1rem; margin-top: 4px; }
+
+    /* Form success message */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 24px;
+      color: #86efac;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    /* ── Testimonials ────────────────────────────────── */
+    .testimonials {
+      padding: 88px 0;
+      background: var(--white);
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+    .testimonial-card {
+      background: var(--light);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      border: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+    }
+    .testimonial-card:hover {
+      border-color: var(--blue-light);
+      box-shadow: var(--shadow);
+      transform: translateY(-4px);
+    }
+    .testimonial-stars { color: var(--accent); font-size: 1rem; letter-spacing: 2px; }
+    .testimonial-text {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.7;
+      flex: 1;
+      font-style: italic;
+    }
+    .testimonial-text::before { content: '\201C'; }
+    .testimonial-text::after  { content: '\201D'; }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .author-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .author-name { font-weight: 700; font-size: 0.95rem; }
+    .author-location { font-size: 0.8rem; color: var(--muted); }
+
+    /* ── Footer ──────────────────────────────────────── */
+    footer {
+      background: #0a1e38;
+      color: #64748b;
+      padding: 32px 0;
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-logo {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+    .footer-logo span { color: var(--accent); }
+    footer p { color: #475569; }
+
+    /* ── Responsive ──────────────────────────────────── */
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        padding: 20px;
+        gap: 18px;
+        z-index: 99;
+      }
+      .nav-links.open { display: flex; }
+      nav { position: sticky; top: 0; }
+
+      .why-grid,
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .why-badge-box { bottom: -16px; right: 16px; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero { padding: 72px 0 64px; }
+      .hero-stats { gap: 24px; }
+    }
+
+    @media (max-width: 480px) {
+      .top-bar .container { justify-content: center; text-align: center; }
+      .hero-cta { flex-direction: column; }
+      .btn { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <span>🕐 Available 24/7 for Emergencies</span>
+      <span>📞 Call Us: <a href="tel:2145557674">(214) 555-7674</a></span>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <nav>
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#" class="logo">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="8" fill="#1a4f8a"/>
+            <path d="M8 22C8 22 10 18 14 18C18 18 18 14 22 14C24.5 14 26 15.5 26 15.5" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="22" cy="11" r="3" fill="#f59e0b"/>
+            <path d="M20 22H24M22 20V24" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          McKinney Plumbing <span>& Drain</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why">Why Us</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li class="nav-cta"><a href="tel:2145557674">📞 (214) 555-7674</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span>⭐</span> McKinney's Most Trusted Plumbers
+        </div>
+        <h1>McKinney's Most Trusted Plumbers –<br><span>24/7 Expert Service</span></h1>
+        <p>Licensed, insured, and available around the clock — including holidays. From drain cleaning to full pipe repairs, we get it done right, the first time.</p>
+        <div class="hero-cta">
+          <a href="tel:2145557674" class="btn btn-primary">
+            📞 Call Now – (214) 555-7674
+          </a>
+          <a href="#services" class="btn btn-outline">View Services</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number">20+</div>
+            <div class="stat-label">Years of Experience</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">5K+</div>
+            <div class="stat-label">Jobs Completed</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Emergency Service</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Satisfaction Guarantee</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="services">
+    <div class="container">
+      <span class="section-label">What We Do</span>
+      <h2 class="section-title">Our Plumbing Services</h2>
+      <p class="section-sub">From routine maintenance to emergency repairs, our licensed plumbers handle it all with speed and professionalism.</p>
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="service-icon">🔍</div>
+          <h3>Leak Detection & Repair</h3>
+          <p>We pinpoint hidden leaks fast using professional methods and fix them cleanly — protecting your home from water damage.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🪠</div>
+          <h3>Drain & Sewer Cleaning</h3>
+          <p>Clogged or slow drains cleared with professional-grade equipment. Kitchen, bathroom, floor drains, and main sewer lines.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🌡️</div>
+          <h3>Water Heaters</h3>
+          <p>Installation, repair, and replacement of tank and tankless water heaters. Hot water restored quickly and reliably.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🔧</div>
+          <h3>Fixture Repair</h3>
+          <p>Leaky faucets, running toilets, broken shower valves — we repair all fixtures with precision and no mess left behind.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🛁</div>
+          <h3>Bathroom Remodeling</h3>
+          <p>Full plumbing rough-in and finish work for bathroom remodels. We coordinate every detail so your project goes smoothly.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🚨</div>
+          <span class="emergency-badge">24 / 7 Including Holidays</span>
+          <h3>Emergency Service</h3>
+          <p>Burst pipes, sewage backups, no hot water — our team responds fast any time of day, including weekends and holidays.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="why" id="why">
+    <div class="container">
+      <div class="why-grid">
+
+        <div class="why-image-block">
+          <div class="why-image-box">
+            <!-- decorative plumbing SVG illustration -->
+            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="90" width="160" height="20" rx="10" fill="white"/>
+              <rect x="80" y="30" width="20" height="80" rx="10" fill="white"/>
+              <rect x="100" y="100" width="20" height="70" rx="10" fill="white"/>
+              <circle cx="90" cy="30" r="18" fill="white"/>
+              <circle cx="110" cy="170" r="18" fill="white"/>
+              <rect x="30" y="70" width="20" height="20" rx="4" fill="#f59e0b"/>
+              <rect x="150" y="110" width="20" height="20" rx="4" fill="#f59e0b"/>
+            </svg>
+          </div>
+          <div class="why-badge-box">
+            <div class="big">⭐ 4.9</div>
+            <div class="small">Average Rating<br>38 Verified Reviews</div>
+          </div>
+        </div>
+
+        <div>
+          <span class="section-label">Why Choose Us</span>
+          <h2 class="section-title">Plumbing Done Right —<br>Every Single Time</h2>
+          <p class="section-sub" style="margin-bottom: 32px;">McKinney homeowners trust us for a reason. Here's what sets us apart from the rest.</p>
+          <div class="why-features">
+            <div class="why-item">
+              <div class="why-icon">⭐</div>
+              <div>
+                <h4>4.9 Stars Across 38 Reviews</h4>
+                <p>Consistently top-rated by real McKinney customers — our reputation speaks for itself.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">🔍</div>
+              <div>
+                <h4>Meticulous Problem Solving</h4>
+                <p>We don't guess — we diagnose. Every job gets careful attention to find the root cause and fix it properly.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">✨</div>
+              <div>
+                <h4>Clean & Professional</h4>
+                <p>We treat your home with respect. Our crew works tidily and leaves no mess behind when the job is done.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">🕐</div>
+              <div>
+                <h4>24/7 Availability — Including Holidays</h4>
+                <p>Plumbing problems don't take days off, and neither do we. Reach an experienced plumber any time, any day.</p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">💬</div>
+              <div>
+                <h4>Clear Communication</h4>
+                <p>We explain what's wrong, what we'll do, and what it costs — in plain language, before we start any work.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <span class="section-label">What Customers Say</span>
+      <h2 class="section-title">Real Reviews from McKinney Neighbors</h2>
+      <p class="section-sub">Don't take our word for it — here's what our customers have to say.</p>
+      <div class="testimonials-grid">
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">What impressed me most was the professionalism... fixed it quickly with no mess left behind.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">HJ</div>
+            <div>
+              <div class="author-name">Haley Jessie</div>
+              <div class="author-location">McKinney, TX</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">Carter and Tommy snaked my clogged pipes during a holiday weekend. Service was fast and affordable... Experienced staff on call 24/7 is a plus.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">RH</div>
+            <div>
+              <div class="author-name">Russ Hardcastle</div>
+              <div class="author-location">McKinney, TX</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">I had no idea how important backflow testing was until their expert came out and explained everything. Super knowledgeable and didn't leave until it was 100% safe.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SH</div>
+            <div>
+              <div class="author-name">Sadie Hughes</div>
+              <div class="author-location">McKinney, TX</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+
+        <div>
+          <span class="section-label">Get In Touch</span>
+          <h2 class="section-title">Ready to Fix Your<br>Plumbing Problem?</h2>
+          <p class="section-sub">Don't let plumbing issues wait. Reach out now and we'll get you scheduled fast.</p>
+          <div class="contact-info">
+            <div class="contact-item">
+              <div class="contact-icon">📞</div>
+              <div>
+                <h4>Phone</h4>
+                <p><a href="tel:2145557674">(214) 555-7674</a></p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">🕐</div>
+              <div>
+                <h4>Hours</h4>
+                <p>Mon–Sat: 7am – 8pm<br>Emergency: 24 / 7</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon">📍</div>
+              <div>
+                <h4>Service Area</h4>
+                <p>Metro area and surrounding communities</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <h3>Request a Free Estimate</h3>
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">First Name</label>
+                <input type="text" id="fname" placeholder="John" required />
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input type="text" id="lname" placeholder="Smith" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" placeholder="(555) 000-0000" required />
+            </div>
+            <div class="form-group">
+              <label for="service">Service Needed</label>
+              <select id="service">
+                <option value="">Select a service…</option>
+                <option>Leak Detection & Repair</option>
+                <option>Drain & Sewer Cleaning</option>
+                <option>Water Heaters</option>
+                <option>Fixture Repair</option>
+                <option>Bathroom Remodeling</option>
+                <option>Emergency Service</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Describe the Issue</label>
+              <textarea id="message" placeholder="Tell us what's going on…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary form-submit">Send Request →</button>
+          </form>
+          <div class="form-success" id="formSuccess">
+            ✅ Thanks! We'll be in touch within one business hour.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">McKinney Plumbing <span>& Drain</span></div>
+        <p>© 2025 McKinney Plumbing & Drain Clean Services. All rights reserved.</p>
+        <p>McKinney, TX · <a href="tel:2145557674" style="color:#f59e0b;">(214) 555-7674</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Mobile nav toggle ────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      navLinks.classList.toggle('open');
+    });
+
+    // Close nav when a link is clicked
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // ── Contact form (front-end demo) ────────────────
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const fname = document.getElementById('fname').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+
+      if (!fname || !phone) {
+        alert('Please fill in your name and phone number.');
+        return;
+      }
+
+      this.style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    });
+
+    // ── Scroll-in animation ──────────────────────────
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.service-card, .why-item, .contact-item, .testimonial-card').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
