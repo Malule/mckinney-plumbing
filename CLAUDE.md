@@ -34,3 +34,20 @@ There is no build step, no compilation, and no dependencies to install.
 - CSS custom properties (`--var`) for theming (colors, fonts, spacing)
 - Mobile-first responsive design using media queries
 - Semantic HTML5 elements (`<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`)
+
+## Client
+
+This site is currently customized for McKinney Plumbing & Drain Clean Services.
+Phone placeholder: (214) 555-7674
+
+## Purpose
+
+This is a reusable plumbing company website template. To use for a new client:
+- Update company name, headline, and phone number
+- Replace testimonials with client-specific reviews
+- Update services list to match client offerings
+- Commit each version separately in Git
+
+## Built by
+
+Gabriel's son — March 2026
